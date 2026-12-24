@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grey Harbour</title>
+<meta name="description" content="Storm rescue in a small boat, in your browser. Find three life rafts and bring everybody home. Needs a keyboard.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="page.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }</script>
+<canvas id="view"></canvas>
+<div id="cut"></div>
+
+<div id="hud" hidden>
+  <div id="clock"><b id="time">0:00.0</b><span id="best"></span></div>
+  <div id="compass" aria-hidden="true"><i></i></div>
+  <div id="rafts" role="img"></div>
+  <p id="speed"></p>
+  <p id="say" role="status"></p>
+</div>
+
+<main id="menu" hidden>
+  <section id="title">
+    <h1>Grey Harbour</h1>
+    <p>Three life rafts are adrift beyond the breakwater. Find their lights, come alongside slowly, and bring everybody home.</p>
+    <nav>
+      <p class="keyboard">This game needs a keyboard, so it only works on a computer for now.</p>
+      <button data-do="start">Put to sea</button>
+      <button data-do="storm">Another storm</button>
+      <button data-do="settings">Settings</button>
+    </nav>
+    <p class="storm"></p>
+    <dl>
+      <dt>W S or &uarr; &darr;</dt><dd>ahead and astern</dd>
+      <dt>A D or &larr; &rarr;</dt><dd>steer</dd>
+      <dt>Esc or P</dt><dd>pause</dd>
+      <dt>R</dt><dd>start again</dd>
+    </dl>
+  </section>
+  <section id="pause">
+    <h2>Paused</h2>
+    <nav>
+      <button data-do="resume">Carry on</button>
+      <button data-do="again">Start again</button>
+      <button data-do="settings">Settings</button>
+      <button data-do="save">Save a recording</button>
+      <button data-do="title">Back to the title</button>
+    </nav>
+  </section>
+  <section id="over">
+    <h2>Everybody is home</h2>
+    <p class="result"></p>
+    <p class="storm"></p>
+    <nav>
+      <button data-do="again">Same storm again</button>
+      <button data-do="next">Next storm</button>
+      <button data-do="save">Save a recording</button>
+      <button data-do="title">Back to the title</button>
+    </nav>
+  </section>
+  <section id="settings">
+    <h2>Settings</h2>
+    <fieldset>
+      <legend>Graphics</legend>
+      <label><input type="radio" name="graphics" value="low">Low</label>
+      <label><input type="radio" name="graphics" value="medium">Medium</label>
+      <label><input type="radio" name="graphics" value="high">High</label>
+    </fieldset>
+    <label class="slide">Volume <output for="volume"></output><input type="range" id="volume" min="0" max="100" step="5"></label>
+    <label class="slide">Camera shake <output for="shake"></output><input type="range" id="shake" min="0" max="100" step="5"></label>
+    <nav><button data-do="back">Done</button></nav>
+  </section>
+</main>
+
+<div id="capsized" hidden role="alert">
+  <h2>Capsized</h2>
+  <p></p>
+  <button data-do="again">Start again (R)</button>
+</div>
+<p id="note" role="status">Loading</p>
+<p id="layer" hidden></p>
+<script type="module" src="main.mjs"></script>
+</html>
